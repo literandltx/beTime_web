@@ -18,14 +18,25 @@ const IMPLEMENTED_WIDGETS: ReadonlySet<WidgetType> = new Set<WidgetType>([
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DonutWidgetComponent, CalendarWidgetComponent, HistogramWidgetComponent],
   styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .activity-page {
       max-width: 760px;
       width: 100%;
+      flex: 1;
+      min-height: 0;
       margin: 0 auto;
-      padding: 1.25rem 1rem 4.5rem;
+      padding: 1.25rem 1rem 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      overflow: hidden;
       box-sizing: border-box;
     }
 
@@ -34,6 +45,7 @@ const IMPLEMENTED_WIDGETS: ReadonlySet<WidgetType> = new Set<WidgetType>([
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      flex-shrink: 0;
     }
 
     .activity-title {
@@ -62,7 +74,16 @@ const IMPLEMENTED_WIDGETS: ReadonlySet<WidgetType> = new Set<WidgetType>([
     .widgets {
       display: flex;
       flex-direction: column;
+      flex: 1;
+      min-height: 0;
       gap: 0.75rem;
+      padding-bottom: 3rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .widgets > * {
+      flex-shrink: 0;
     }
   `,
   template: `

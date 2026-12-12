@@ -16,7 +16,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       gap: 0.5rem;
       padding: 0.75rem;
       border-radius: 0.875rem;
-      border: 1px solid var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 14%, transparent));
+      border: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 14%, transparent));
       background: var(--mat-sys-surface-container-low, transparent);
       height: clamp(380px, calc((100dvh - 61px - 4rem) / 2), 580px);
     }
@@ -36,7 +37,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       align-items: center;
       gap: 0.25rem;
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 14%, transparent));
+      border-bottom: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 14%, transparent));
     }
 
     .edit-label {
