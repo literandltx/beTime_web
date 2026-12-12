@@ -1,0 +1,55 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  min-height: 100%;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- From BeeDarkerColors ---- */
+  --mat-sys-primary: #e5a713;
+  --mat-sys-on-primary: #302300;
+  --mat-sys-primary-container: #4f3a00;
+  --mat-sys-on-primary-container: #ffd978;
+  --mat-sys-secondary: #b8c5c8;
+  --mat-sys-on-secondary: #202d31;
+  --mat-sys-secondary-container: #354449;
+  --mat-sys-on-secondary-container: #c5d2d5;
+  --mat-sys-background: #101517;
+  --mat-sys-on-background: #d8dcda;
+  --mat-sys-surface: #181f22;
+  --mat-sys-on-surface: #d8dcda;
+  --mat-sys-surface-variant: #273135;
+  --mat-sys-on-surface-variant: #adb8ba;
+  --mat-sys-outline: #788487;
+  --mat-sys-error: #ffb4ab;
+
+  /* ---- Not in your scheme (Material defaults are purple-tinted and would
+         clash with this palette), so these are derived to fit it ---- */
+  --mat-sys-on-error: #690005;
+  --mat-sys-outline-variant: #3b474b;
+  --mat-sys-surface-container-lowest: #0c1113;
+  --mat-sys-surface-container-low: #141b1e;
+  --mat-sys-surface-container: #1c2427;
+  --mat-sys-surface-container-high: #2c373b;
+  --mat-sys-surface-container-highest: #364247;
+  --mat-sys-inverse-surface: #d8dcda;
+  --mat-sys-inverse-on-surface: #181f22;
+  --mat-sys-inverse-primary: #7a5900;
+
+  /* ---- Aliases used by the pages/header/archive/color picker ---- */
+  --app-primary: var(--mat-sys-primary);
+  --app-on-primary: var(--mat-sys-on-primary);
+  --app-background: var(--mat-sys-background);
+  --app-surface: var(--mat-sys-surface);
+  --app-surface-container-lowest: var(--mat-sys-surface-container-lowest);
+  --app-on-surface: var(--mat-sys-on-surface);
+  --app-on-surface-variant: var(--mat-sys-on-surface-variant);
+  --app-outline-variant: var(--mat-sys-outline-variant);
+  --app-inverse-surface: var(--mat-sys-inverse-surface);
+  --app-inverse-on-surface: var(--mat-sys-inverse-on-surface);
+}
