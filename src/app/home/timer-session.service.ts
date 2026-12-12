@@ -58,7 +58,7 @@ export class TimerSessionService implements OnDestroy {
       if (
         !current.isRunning &&
         !current.isCustomSession &&
-        current.totalSeconds !== presetSeconds
+        (current.totalSeconds !== presetSeconds || current.timeLeft !== presetSeconds)
       ) {
         this.clearRunTimers();
         this.session.set({
@@ -197,8 +197,6 @@ export class TimerSessionService implements OnDestroy {
 
   async selectTimerOption(option: TimerOption): Promise<void> {
     if (option.id === undefined) return;
-    this.clearRunTimers();
-    this.session.update((s) => ({ ...s, isCustomSession: false }));
     await this.store.setActiveTimerOptionId(option.id);
   }
 
@@ -284,6 +282,4 @@ export class TimerSessionService implements OnDestroy {
         );
       });
   }
-
 }
-
