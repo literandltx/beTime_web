@@ -85,7 +85,9 @@ interface ArchiveListItem {
         --primary: var(--app-primary, #4f46e5);
         display: flex;
         flex-direction: column;
-        min-height: 100dvh;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
         background: var(--bg);
         color: var(--on-surface);
       }
@@ -106,8 +108,7 @@ interface ArchiveListItem {
         padding: 8px 8px 8px 4px;
         background: var(--surface);
         border-bottom: 1px solid var(--outline);
-        position: sticky;
-        top: 0;
+        flex-shrink: 0;
         z-index: 2;
       }
       h1 {
@@ -133,12 +134,19 @@ interface ArchiveListItem {
       .content {
         display: flex;
         flex-direction: column;
+        align-items: center;
+        flex: 1;
+        min-height: 0;
         gap: 8px;
         width: 100%;
-        max-width: 560px;
-        margin: 0 auto;
         padding: 12px 12px 24px;
+        overflow-y: auto;
         box-sizing: border-box;
+      }
+      .content > * {
+        width: 100%;
+        max-width: 560px;
+        flex-shrink: 0;
       }
       .card {
         display: flex;
@@ -151,6 +159,8 @@ interface ArchiveListItem {
         border: 1px solid var(--outline);
       }
       .card.sub {
+        width: calc(100% - 24px);
+        max-width: calc(560px - 24px);
         margin-left: 24px;
         padding-top: 10px;
         padding-bottom: 10px;
@@ -248,7 +258,6 @@ export class LabelArchivePage {
       const archivedSubs = subs.filter(
         (s) => s.label.parentId === root.label.id && s.label.isArchived,
       );
-      // Show a non-archived root as context when it has archived children.
       if (root.label.isArchived || archivedSubs.length > 0) {
         result.push({ item: root, isArchivedItem: root.label.isArchived, parentName: null });
       }
@@ -261,7 +270,6 @@ export class LabelArchivePage {
       }
     }
 
-    // Archived subs whose parent is not a root (nested deeper, or parent missing).
     for (const orphan of subs.filter(
       (s) => s.label.isArchived && !rootIds.has(s.label.parentId!),
     )) {

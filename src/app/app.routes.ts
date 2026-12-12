@@ -10,6 +10,7 @@ export const routes: Routes = [
   {
     path: '',
     component: FocusDeskComponent,
+    data: { noScroll: true },
   },
   {
     path: 'logs',

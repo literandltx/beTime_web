@@ -17,21 +17,37 @@ import { Router } from '@angular/router';
     LabelsContentComponent,
   ],
   styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .preset-page {
       position: relative;
       max-width: 760px;
       width: 100%;
+      flex: 1;
+      min-height: 0;
       margin: 0 auto;
-      padding: 1.25rem 1rem 4.5rem;
+      padding: 1.25rem 1rem 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1.75rem;
+      overflow: hidden;
       box-sizing: border-box;
     }
 
     .preset-section {
       display: flex;
       flex-direction: column;
+      min-height: 0;
+    }
+
+    .preset-section:last-of-type {
+      flex: 1;
     }
 
     .undo-banner {

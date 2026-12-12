@@ -8,6 +8,15 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
   selector: 'app-labels-content',
   standalone: true,
   imports: [LabelsListComponent],
+  styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+  `,
   template: `
     <app-labels-list
       [state]="listState()"
@@ -38,7 +47,7 @@ export class LabelsContentComponent {
   protected readonly collapsedParentIds = signal<Set<number>>(new Set());
 
   private readonly activeLabels = computed(() =>
-    this.labels().filter((item) => !item.label.isArchived)
+    this.labels().filter((item) => !item.label.isArchived),
   );
 
   private readonly parentIdsWithSubLabels = computed(() => {

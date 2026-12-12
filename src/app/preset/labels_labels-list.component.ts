@@ -9,10 +9,24 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
   standalone: true,
   imports: [EditorLabelCardComponent, LabelCardComponent],
   styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
     .labels-list {
       display: flex;
       flex-direction: column;
+      flex: 1;
+      min-height: 0;
       gap: 0.6rem;
+      overflow-y: auto;
+    }
+
+    .labels-list > * {
+      flex-shrink: 0;
     }
 
     .empty-labels {
@@ -81,9 +95,10 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
 
         @if (
           state().isAdding &&
-          item.label.id !== undefined &&
-          state().addingParentId === item.label.id &&
-          defaultColor(); as subColor
+            item.label.id !== undefined &&
+            state().addingParentId === item.label.id &&
+            defaultColor();
+          as subColor
         ) {
           <app-editor-label-card
             [initialName]="''"
@@ -109,7 +124,7 @@ export class LabelsListComponent {
   readonly reorderRequested = output<LabelWithColor[]>();
 
   protected readonly defaultColor = computed<LabelColor | null>(
-    () => this.state().colors[0] ?? null
+    () => this.state().colors[0] ?? null,
   );
 
   protected moveItem(fromIndex: number, toIndex: number): void {

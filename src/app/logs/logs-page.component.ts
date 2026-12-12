@@ -21,15 +21,26 @@ import {
   standalone: true,
   imports: [RecordCardComponent, RecordEditorCardComponent],
   styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .logs-page {
       position: relative;
       max-width: 760px;
       width: 100%;
+      flex: 1;
+      min-height: 0;
       margin: 0 auto;
-      padding: 1.25rem 1rem 4.5rem;
+      padding: 1.25rem 1rem 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      overflow: hidden;
       box-sizing: border-box;
     }
 
@@ -38,6 +49,7 @@ import {
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      flex-shrink: 0;
     }
 
     .logs-title {
@@ -104,7 +116,15 @@ import {
     .records-list {
       display: flex;
       flex-direction: column;
+      flex: 1;
+      min-height: 0;
       gap: 0.6rem;
+      padding-bottom: 4.5rem;
+      overflow-y: auto;
+    }
+
+    .records-list > * {
+      flex-shrink: 0;
     }
 
     .empty-state {
