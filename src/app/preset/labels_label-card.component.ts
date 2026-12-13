@@ -82,7 +82,7 @@ import { argbToCssHex } from '../home/time-format.util';
     }
 
     .icon-btn {
-      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      border: 0;
       background: transparent;
       color: inherit;
       border-radius: 0.6rem;

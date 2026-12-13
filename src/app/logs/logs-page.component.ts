@@ -72,7 +72,7 @@ import {
       padding: 0.45rem 0.8rem;
       font-size: 0.85rem;
       font-weight: 500;
-      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      border: 0;
       background: transparent;
       color: inherit;
       cursor: pointer;
