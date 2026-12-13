@@ -16,15 +16,6 @@ interface ArchiveListItem {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="top">
-      <button class="icon-btn" type="button" aria-label="Back" (click)="back()">
-        <svg viewBox="0 0 24 24" width="24" height="24">
-          <path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" />
-        </svg>
-      </button>
-      <h1>Archive</h1>
-    </header>
-
     <main class="content">
       @for (entry of items(); track entry.item.label.id + (entry.isArchivedItem ? '-a' : '-c')) {
         <div
@@ -100,36 +91,6 @@ interface ArchiveListItem {
           --muted: var(--app-on-surface-variant, #a0a0ab);
           --outline: var(--app-outline-variant, #3a3a44);
         }
-      }
-      .top {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 8px 8px 4px;
-        background: var(--surface);
-        border-bottom: 1px solid var(--outline);
-        flex-shrink: 0;
-        z-index: 2;
-      }
-      h1 {
-        flex: 1;
-        margin: 0;
-        font-size: 1.25rem;
-        font-weight: 600;
-      }
-      .icon-btn {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: inherit;
-        cursor: pointer;
-      }
-      .icon-btn:hover {
-        background: color-mix(in srgb, currentColor 10%, transparent);
       }
       .content {
         display: flex;
@@ -295,4 +256,3 @@ export class LabelArchivePage {
     await this.store.setLabelArchived(label, false);
   }
 }
-

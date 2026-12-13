@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,42 +27,37 @@ import {
   imports: [ColorWheelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="top">
-      <button class="icon-btn" type="button" aria-label="Back" (click)="back()">
-        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
-      </button>
-      <h1>Colors</h1>
-      <button
-        class="icon-btn"
-        type="button"
-        aria-label="Delete selected color"
-        [disabled]="!selectedColor()"
-        (click)="deleteSelected()"
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg>
-      </button>
-    </header>
-
     <main class="content">
       <section class="card saved">
         @if (colors().length === 0) {
           <p class="empty">No saved colors yet</p>
         } @else {
-          @for (c of colors(); track c.id) {
-            <button
-              type="button"
-              class="swatch"
-              [class.selected]="c.id === selectedColorId()"
-              [style.background]="css(c.colorArgb)"
-              [attr.aria-label]="'Color ' + css(c.colorArgb)"
-              (click)="selectColor(c)"
-            >
-              @if (c.id === selectedColorId()) {
-                <svg viewBox="0 0 24 24" width="15" height="15"><path fill="#fff" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
-              }
-            </button>
-          }
+          <div class="swatch-list">
+            @for (c of colors(); track c.id) {
+              <button
+                type="button"
+                class="swatch"
+                [class.selected]="c.id === selectedColorId()"
+                [style.background]="css(c.colorArgb)"
+                [attr.aria-label]="'Color ' + css(c.colorArgb)"
+                (click)="selectColor(c)"
+              >
+                @if (c.id === selectedColorId()) {
+                  <svg viewBox="0 0 24 24" width="15" height="15"><path fill="#fff" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                }
+              </button>
+            }
+          </div>
         }
+        <button
+          class="icon-btn delete-btn"
+          type="button"
+          aria-label="Delete selected color"
+          [disabled]="!selectedColor()"
+          (click)="deleteSelected()"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg>
+        </button>
       </section>
 
       <section class="card hex">
@@ -137,14 +131,6 @@ import {
         --outline: var(--app-outline-variant, #3a3a44);
       }
     }
-    .top {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 8px 8px 4px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--outline);
-      position: sticky; top: 0; z-index: 2;
-    }
-    h1 { flex: 1; margin: 0; font-size: 1.25rem; font-weight: 600; }
     .icon-btn {
       display: grid; place-items: center; width: 44px; height: 44px;
       border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
@@ -159,7 +145,24 @@ import {
       background: var(--surface); border: 1px solid var(--outline);
       border-radius: 16px; box-sizing: border-box;
     }
-    .saved { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; }
+    .saved {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 58px;
+      padding: 12px 52px 12px 12px;
+    }
+    .swatch-list {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      width: 100%;
+    }
+    .delete-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+    }
     .empty { margin: 8px; color: var(--muted); font-size: 0.875rem; }
     .swatch {
       display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
@@ -196,7 +199,6 @@ import {
 })
 export class ColorPickerPage {
   private readonly store = inject(TimerStoreService);
-  private readonly location = inject(Location);
 
   readonly colors = toSignal(this.store.labelColors$(), { initialValue: [] as LabelColor[] });
 
@@ -236,10 +238,6 @@ export class ColorPickerPage {
 
   css(argb: number): string {
     return argbToCss(argb);
-  }
-
-  back(): void {
-    this.location.back();
   }
 
   selectColor(color: LabelColor): void {
