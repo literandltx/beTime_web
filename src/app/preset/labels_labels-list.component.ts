@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
-import { LabelColor, LabelWithColor } from '../model';
+import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { Label, LabelColor, LabelWithColor } from '../model';
 import { EditorLabelCardComponent } from './labels_editor-label-card.component';
 import { LabelCardComponent } from './labels_label-card.component';
 import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
@@ -7,7 +8,7 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
 @Component({
   selector: 'app-labels-list',
   standalone: true,
-  imports: [EditorLabelCardComponent, LabelCardComponent],
+  imports: [CdkDropList, CdkDrag, EditorLabelCardComponent, LabelCardComponent],
   styles: `
     :host {
       display: flex;
@@ -29,6 +30,19 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
       flex-shrink: 0;
     }
 
+    app-label-card {
+      display: block;
+    }
+
+    .cdk-drag-placeholder {
+      opacity: 0.35;
+    }
+
+    .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder),
+    .cdk-drag-animating {
+      transition: transform 200ms ease;
+    }
+
     .empty-labels {
       text-align: center;
       padding: 2rem 1rem;
@@ -38,7 +52,12 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
     }
   `,
   template: `
-    <div class="labels-list">
+    <div
+      class="labels-list"
+      cdkDropList
+      [cdkDropListDisabled]="state().editingLabelId !== null"
+      (cdkDropListDropped)="onDrop($event)"
+    >
       @if (state().isAdding && state().addingParentId === null && defaultColor(); as color) {
         <app-editor-label-card
           [initialName]="''"
@@ -51,7 +70,7 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
         />
       }
 
-      @for (item of state().list; track item.label.id ?? item.label.name; let idx = $index) {
+      @for (item of state().list; track item.label.id ?? item.label.name) {
         @if (state().editingLabelId !== null && state().editingLabelId === item.label.id) {
           <app-editor-label-card
             [initialName]="item.label.name"
@@ -68,6 +87,8 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
           />
         } @else {
           <app-label-card
+            cdkDrag
+            cdkDragLockAxis="y"
             [label]="item"
             [isActive]="item.label.id !== undefined && item.label.id === state().activeLabelId"
             [hasSubLabels]="
@@ -88,8 +109,8 @@ import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
             (deleteRequested)="actions().onDeleteClick(item)"
             (archiveRequested)="actions().onArchiveClick(item)"
             (toggleRequested)="actions().onToggleClick(item)"
-            (moveUpRequested)="moveItem(idx, idx - 1)"
-            (moveDownRequested)="moveItem(idx, idx + 1)"
+            (moveUpRequested)="moveByStep(item, -1)"
+            (moveDownRequested)="moveByStep(item, 1)"
           />
         }
 
@@ -127,26 +148,27 @@ export class LabelsListComponent {
     () => this.state().colors[0] ?? null,
   );
 
-  protected moveItem(fromIndex: number, toIndex: number): void {
+  protected onDrop(event: CdkDragDrop<unknown>): void {
     const items = [...this.state().list];
-    if (
-      fromIndex < 0 ||
-      toIndex < 0 ||
-      fromIndex >= items.length ||
-      toIndex >= items.length ||
-      fromIndex === toIndex
-    ) {
-      return;
-    }
+    const moved = items[event.previousIndex];
+    if (!moved || event.previousIndex === event.currentIndex) return;
 
-    const moving = items[fromIndex];
-    const target = items[toIndex];
-    if (moving.label.parentId !== target.label.parentId) {
-      return;
-    }
+    moveItemInArray(items, event.previousIndex, event.currentIndex);
+    this.emitSiblingOrder(items, moved.label.parentId);
+  }
 
-    items.splice(fromIndex, 1);
-    items.splice(toIndex, 0, moving);
-    this.reorderRequested.emit(items);
+  protected moveByStep(item: LabelWithColor, step: -1 | 1): void {
+    const parentId = item.label.parentId;
+    const siblings = this.state().list.filter((i) => i.label.parentId === parentId);
+    const from = siblings.indexOf(item);
+    const to = from + step;
+    if (from < 0 || to < 0 || to >= siblings.length) return;
+
+    moveItemInArray(siblings, from, to);
+    this.emitSiblingOrder(siblings, parentId);
+  }
+
+  private emitSiblingOrder(items: LabelWithColor[], parentId: Label['parentId']): void {
+    this.reorderRequested.emit(items.filter((i) => i.label.parentId === parentId));
   }
 }

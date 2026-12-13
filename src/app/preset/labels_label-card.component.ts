@@ -1,10 +1,12 @@
 import { Component, ElementRef, HostListener, computed, inject, input, output, signal } from '@angular/core';
 import { LabelWithColor } from '../model';
+import { CdkDragHandle } from '@angular/cdk/drag-drop';
 import { argbToCssHex } from '../home/time-format.util';
 
 @Component({
   selector: 'app-label-card',
   standalone: true,
+  imports: [CdkDragHandle],
   styles: `
     .label-card {
       position: relative;
@@ -39,25 +41,24 @@ import { argbToCssHex } from '../home/time-format.util';
       font-size: 0.85rem;
     }
 
-    .order-btns {
+    .drag-handle {
       display: inline-flex;
-      flex-direction: column;
-      gap: 0.05rem;
-    }
-
-    .order-btn {
       border: 0;
+      border-radius: 0.35rem;
       background: transparent;
       color: inherit;
       opacity: 0.55;
-      font-size: 0.6rem;
-      line-height: 1;
-      padding: 0.05rem 0.2rem;
-      cursor: pointer;
+      padding: 0.2rem 0;
+      cursor: grab;
+      touch-action: none;
     }
 
-    .order-btn:hover {
+    .drag-handle:hover {
       opacity: 1;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
     }
 
     .color-dot {
@@ -143,24 +144,18 @@ import { argbToCssHex } from '../home/time-format.util';
         <span class="sub-arrow" aria-hidden="true">↳</span>
       }
 
-      <div class="order-btns">
-        <button
-          type="button"
-          class="order-btn"
-          aria-label="Move label up"
-          (click)="moveUpRequested.emit()"
-        >
-          ▲
-        </button>
-        <button
-          type="button"
-          class="order-btn"
-          aria-label="Move label down"
-          (click)="moveDownRequested.emit()"
-        >
-          ▼
-        </button>
-      </div>
+      <button
+        type="button"
+        cdkDragHandle
+        class="drag-handle"
+        aria-label="Reorder label (drag, or use arrow keys)"
+        (keydown.arrowup)="$event.preventDefault(); moveUpRequested.emit()"
+        (keydown.arrowdown)="$event.preventDefault(); moveDownRequested.emit()"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+        </svg>
+      </button>
 
       <span
         class="color-dot"
@@ -249,8 +244,7 @@ export class LabelCardComponent {
   }
 
   protected onCardClick(event: MouseEvent): void {
-    // Clicks on the inner controls handle themselves.
-    if ((event.target as HTMLElement).closest('.menu-wrap, .order-btns, .collapse-btn')) return;
+    if ((event.target as HTMLElement).closest('.menu-wrap, .drag-handle, .collapse-btn')) return;
     this.menuOpen.set(false);
     this.toggleRequested.emit();
   }
