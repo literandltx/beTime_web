@@ -5,6 +5,7 @@ import { TimersHeaderComponent } from './timers_timers-header.component';
 import { TimersContentComponent } from './timers_timers-content.component';
 import { LabelsHeaderComponent } from './labels_labels-header.component';
 import { LabelsContentComponent } from './labels_labels-content.component';
+import { HorizontalDividerComponent } from '../comonents/horizontal-divider.component';
 import { Router } from '@angular/router';
 
 @Component({
@@ -15,6 +16,7 @@ import { Router } from '@angular/router';
     TimersContentComponent,
     LabelsHeaderComponent,
     LabelsContentComponent,
+    HorizontalDividerComponent,
   ],
   styles: `
     :host {
@@ -84,6 +86,10 @@ import { Router } from '@angular/router';
           (startAddClick)="onStartAddTimer()"
           (editClick)="isEditingTimerOption.set(!isEditingTimerOption())"
         />
+        <app-horizontal-divider
+          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"
+          thickness="0.0125rem"
+        />
         <app-timers-content
           [timerOptions]="presetService.presetUiState().timerOptions"
           [activeTimerId]="presetService.presetUiState().activeTimerId"
@@ -101,6 +107,10 @@ import { Router } from '@angular/router';
           (startAddClick)="onStartAddLabel()"
           (openArchiveClick)="onOpenArchive()"
           (openColorPickerClick)="onOpenColorPicker()"
+        />
+        <app-horizontal-divider
+          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"
+          thickness="0.0125rem"
         />
         <app-labels-content
           [labels]="displayedLabels()"

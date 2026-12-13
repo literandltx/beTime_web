@@ -11,6 +11,7 @@ import {
 import { TimerRecord } from '../model';
 import { LogsService } from './logs.service';
 import { RecordCardComponent } from './record-card.component';
+import { HorizontalDividerComponent } from '../comonents/horizontal-divider.component'
 import {
   RecordEditorCardComponent,
   RecordEditorSubmitPayload,
@@ -19,7 +20,7 @@ import {
 @Component({
   selector: 'app-logs-page',
   standalone: true,
-  imports: [RecordCardComponent, RecordEditorCardComponent],
+  imports: [RecordCardComponent, RecordEditorCardComponent, HorizontalDividerComponent],
   styles: `
     :host {
       display: flex;
@@ -226,6 +227,11 @@ import {
           />
         </div>
       </header>
+
+      <app-horizontal-divider
+        [padding]="{ top: -4, bottom: -4, horizontal: 0 }"
+        thickness="0.0125rem"
+      />
 
       <div class="records-list">
         @if (isAdding()) {
