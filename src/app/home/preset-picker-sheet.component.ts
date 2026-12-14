@@ -33,6 +33,7 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 1rem;
     }
 
     .sheet-title {
@@ -66,19 +67,25 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
     }
 
     .choice-chip {
-      border-radius: 999px;
-      padding: 0.45rem 0.9rem;
+      --label-color: var(--mat-sys-primary, #4f46e5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.875rem;
+      padding: 0.65rem 0.95rem;
       font-size: 0.875rem;
-      border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
-      background: transparent;
+      font-weight: 500;
+      border: 1px solid var(--label-color);
+      background: var(--mat-sys-surface-container-low, transparent);
       color: inherit;
       cursor: pointer;
     }
 
     .choice-chip.selected {
-      background: var(--mat-sys-primary-container, #e0e7ff);
-      color: var(--mat-sys-on-primary-container, #1e1b4b);
-      font-weight: 600;
+      color: var(--label-color);
+      border-color: var(--label-color);
+      box-shadow: inset 0 0 0 1px var(--label-color);
+      font-weight: 700;
     }
   `,
   template: `
@@ -101,10 +108,10 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
                   type="button"
                   class="choice-chip"
                   [class.selected]="item.label.id === activeLabelId()"
-                  [style.borderColor]="argbToCssHex(item.color.colorArgb)"
+                  [style.--label-color]="argbToCssHex(item.color.colorArgb)"
                   (click)="labelPicked.emit(item.label)"
                 >
-                  {{ item.label.name }}
+                  <span>{{ item.label.name }}</span>
                 </button>
               }
             </div>

@@ -162,11 +162,9 @@ export class FocusDeskComponent {
 
   protected onLabelPicked(label: Label): void {
     void this.sessionService.selectLabel(label);
-    this.sheetMode.set('NONE');
   }
 
   protected onTimerPicked(option: TimerOption): void {
     void this.sessionService.selectTimerOption(option);
-    this.sheetMode.set('NONE');
   }
 }
