@@ -121,9 +121,7 @@ function toDatetimeLocalValue(ms: number): string {
       flex-wrap: wrap;
     }
 
-    .dt-input,
-    .mode-select,
-    .label-trigger {
+    .dt-input {
       height: 2.1rem;
       padding: 0 0.65rem;
       border-radius: 0.65rem;
@@ -136,38 +134,50 @@ function toDatetimeLocalValue(ms: number): string {
       color: inherit;
       font-size: 0.8rem;
       font-family: inherit;
+      font-variant-numeric: tabular-nums;
       outline: none;
       transition:
         border-color 140ms ease,
         background 140ms ease;
     }
 
-    .dt-input {
-      font-variant-numeric: tabular-nums;
+    .dt-input:hover {
+      background: color-mix(in srgb, currentColor 7%, transparent);
+    }
+
+    .dt-input:focus {
+      border-color: var(--mat-sys-primary, #d9a426);
+    }
+
+    .mode-select,
+    .label-trigger {
+      height: 2.1rem;
+      padding: 0 0.65rem;
+      border-radius: 0.65rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      transition: background 140ms ease;
     }
 
     .mode-select {
       appearance: none;
       -webkit-appearance: none;
-      cursor: pointer;
     }
 
-    .dt-input:hover,
     .mode-select:hover,
     .label-trigger:hover {
       background: color-mix(in srgb, currentColor 7%, transparent);
     }
 
-    .dt-input:focus,
-    .mode-select:focus,
-    .label-trigger.open {
-      border-color: var(--mat-sys-primary, #d9a426);
-    }
-
     .clear-btn {
       height: 2.1rem;
       padding: 0 0.6rem;
-      border: 1px solid transparent;
+      border: 0;
       border-radius: 0.65rem;
       background: transparent;
       color: var(--mat-sys-on-surface-variant, color-mix(in srgb, currentColor 65%, transparent));
@@ -194,7 +204,6 @@ function toDatetimeLocalValue(ms: number): string {
       align-items: center;
       gap: 0.45rem;
       font-weight: 500;
-      cursor: pointer;
     }
 
     .label-menu {
@@ -210,10 +219,9 @@ function toDatetimeLocalValue(ms: number): string {
       gap: 0.1rem;
       padding: 0.25rem;
       border-radius: 0.7rem;
-      border: 1px solid
-        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 16%, transparent));
+      border: 0;
       background: var(--mat-sys-surface-container-high, #222629);
-      box-shadow: 0 10px 24px color-mix(in srgb, black 28%, transparent);
+      box-shadow: 0 10px 24px color-mix(in srgb, black 35%, transparent);
     }
 
     .label-option {
@@ -294,9 +302,7 @@ function toDatetimeLocalValue(ms: number): string {
             <option value="TIME_ONLY">Time only</option>
           </select>
 
-          @if (timestamp() > 0) {
-            <button type="button" class="clear-btn" (click)="timestamp.set(0)">Clear</button>
-          }
+          <button type="button" class="clear-btn" (click)="timestamp.set(0)">Clear</button>
         </div>
 
         <div class="label-picker">
