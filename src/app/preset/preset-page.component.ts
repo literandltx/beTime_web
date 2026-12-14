@@ -86,10 +86,10 @@ import { Router } from '@angular/router';
           (startAddClick)="onStartAddTimer()"
           (editClick)="isEditingTimerOption.set(!isEditingTimerOption())"
         />
-        <app-horizontal-divider
-          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"
-          thickness="0.0125rem"
-        />
+<!--        <app-horizontal-divider-->
+<!--          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"-->
+<!--          thickness="0.0125rem"-->
+<!--        />-->
         <app-timers-content
           [timerOptions]="presetService.presetUiState().timerOptions"
           [activeTimerId]="presetService.presetUiState().activeTimerId"
@@ -108,10 +108,10 @@ import { Router } from '@angular/router';
           (openArchiveClick)="onOpenArchive()"
           (openColorPickerClick)="onOpenColorPicker()"
         />
-        <app-horizontal-divider
-          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"
-          thickness="0.0125rem"
-        />
+<!--        <app-horizontal-divider-->
+<!--          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"-->
+<!--          thickness="0.0125rem"-->
+<!--        />-->
         <app-labels-content
           [labels]="displayedLabels()"
           [colors]="presetService.presetUiState().colorList"

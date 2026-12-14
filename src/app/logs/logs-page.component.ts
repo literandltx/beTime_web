@@ -228,10 +228,10 @@ import {
         </div>
       </header>
 
-      <app-horizontal-divider
-        [padding]="{ top: -4, bottom: -4, horizontal: 0 }"
-        thickness="0.0125rem"
-      />
+<!--      <app-horizontal-divider-->
+<!--        [padding]="{ top: -4, bottom: -4, horizontal: 0 }"-->
+<!--        thickness="0.0125rem"-->
+<!--      />-->
 
       <div class="records-list">
         @if (isAdding()) {
