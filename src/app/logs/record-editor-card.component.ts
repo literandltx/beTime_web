@@ -1,6 +1,5 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 import { DateTimePickMode, LabelWithColor } from '../model';
-import { formatRecordTimestamp } from './record-card.component';
 import { argbToCssHex } from '../home/time-format.util';
 
 export interface RecordEditorSubmitPayload {
@@ -46,6 +45,13 @@ function toDatetimeLocalValue(ms: number): string {
       background: transparent;
       color: inherit;
       font-size: 1rem;
+      -moz-appearance: textfield;
+    }
+
+    .duration-input::-webkit-outer-spin-button,
+    .duration-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
     .action-btn {
@@ -113,9 +119,9 @@ function toDatetimeLocalValue(ms: number): string {
     <div class="editor-card">
       <div class="top-row">
         <input
-          type="number"
-          min="0"
-          step="1"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
           class="duration-input"
           [placeholder]="durationPlaceholder()"
           [value]="minutesText()"
@@ -177,12 +183,6 @@ function toDatetimeLocalValue(ms: number): string {
           </select>
         </div>
       </div>
-
-      @if (timestamp() > 0) {
-        <span class="dt-group" style="font-size: 0.72rem; opacity: 0.68;">
-          Preview: {{ formatRecordTimestamp(timestamp(), dateTimeMode(), use24Hour()) }}
-        </span>
-      }
     </div>
   `,
 })
@@ -202,7 +202,6 @@ export class RecordEditorCardComponent {
   protected readonly selectedLabelId = signal<number | null>(null);
   protected readonly dateTimeMode = signal<DateTimePickMode>('DATE_AND_TIME');
 
-  protected readonly formatRecordTimestamp = formatRecordTimestamp;
   protected readonly argbToCssHex = argbToCssHex;
 
   constructor() {
