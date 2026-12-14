@@ -1,4 +1,14 @@
-import { Component, computed, effect, input, output, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { DateTimePickMode, LabelWithColor } from '../model';
 import { argbToCssHex } from '../home/time-format.util';
 
@@ -24,10 +34,11 @@ function toDatetimeLocalValue(ms: number): string {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       border-radius: 0.875rem;
-      border: 1.5px solid var(--mat-sys-primary, #4f46e5);
-      background: var(--mat-sys-surface-container, transparent);
+      border: 1.5px solid var(--mat-sys-primary, #d9a426);
+      background: var(--mat-sys-surface-container, #171a1c);
+      color: var(--mat-sys-on-surface, #eceef0);
     }
 
     .top-row {
@@ -39,40 +50,59 @@ function toDatetimeLocalValue(ms: number): string {
     .duration-input {
       flex: 1;
       min-width: 0;
-      padding: 0.5rem 0.7rem;
-      border-radius: 0.6rem;
-      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-      background: transparent;
+      height: 2.35rem;
+      padding: 0 0.8rem;
+      border-radius: 0.65rem;
+      border: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 18%, transparent));
+      background: var(
+        --mat-sys-surface-container-low,
+        color-mix(in srgb, currentColor 4%, transparent)
+      );
       color: inherit;
-      font-size: 1rem;
-      -moz-appearance: textfield;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 140ms ease;
     }
 
-    .duration-input::-webkit-outer-spin-button,
-    .duration-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    .duration-input:focus {
+      border-color: var(--mat-sys-primary, #d9a426);
     }
 
     .action-btn {
-      border-radius: 0.6rem;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.85rem;
+      height: 2.35rem;
+      padding: 0 0.9rem;
+      border-radius: 0.65rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      border: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 18%, transparent));
       background: transparent;
       color: inherit;
       cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background 140ms ease,
+        border-color 140ms ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 7%, transparent);
     }
 
     .action-btn.primary {
-      background: var(--mat-sys-primary, #4f46e5);
-      color: var(--mat-sys-on-primary, #ffffff);
+      background: var(--mat-sys-primary, #d9a426);
+      color: var(--mat-sys-on-primary, #1b1504);
       border-color: transparent;
+      font-weight: 600;
+    }
+
+    .action-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
     }
 
     .action-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
@@ -80,39 +110,141 @@ function toDatetimeLocalValue(ms: number): string {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .dt-group {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
 
     .dt-input,
     .mode-select,
-    .label-select {
-      padding: 0.35rem 0.55rem;
-      border-radius: 0.5rem;
-      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-      background: var(--mat-sys-surface-container-high, Canvas);
+    .label-trigger {
+      height: 2.1rem;
+      padding: 0 0.65rem;
+      border-radius: 0.65rem;
+      border: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 18%, transparent));
+      background: var(
+        --mat-sys-surface-container-low,
+        color-mix(in srgb, currentColor 4%, transparent)
+      );
       color: inherit;
       font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+      transition:
+        border-color 140ms ease,
+        background 140ms ease;
     }
 
-    .label-preview {
+    .dt-input {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .dt-input:hover,
+    .mode-select:hover,
+    .label-trigger:hover {
+      background: color-mix(in srgb, currentColor 7%, transparent);
+    }
+
+    .dt-input:focus,
+    .mode-select:focus,
+    .label-trigger.open {
+      border-color: var(--mat-sys-primary, #d9a426);
+    }
+
+    .clear-btn {
+      height: 2.1rem;
+      padding: 0 0.6rem;
+      border: 1px solid transparent;
+      border-radius: 0.65rem;
+      background: transparent;
+      color: var(--mat-sys-on-surface-variant, color-mix(in srgb, currentColor 65%, transparent));
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background 140ms ease,
+        color 140ms ease;
+    }
+
+    .clear-btn:hover {
+      background: color-mix(in srgb, currentColor 7%, transparent);
+      color: inherit;
+    }
+
+    .label-picker {
+      position: relative;
+      margin-left: auto;
+    }
+
+    .label-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .label-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.3rem);
+      z-index: 25;
+      min-width: 11rem;
+      max-height: 14rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding: 0.25rem;
+      border-radius: 0.7rem;
+      border: 1px solid
+        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 16%, transparent));
+      background: var(--mat-sys-surface-container-high, #222629);
+      box-shadow: 0 10px 24px color-mix(in srgb, black 28%, transparent);
+    }
+
+    .label-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      background: transparent;
+      color: inherit;
       font-size: 0.8rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .label-option:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+
+    .label-option.selected {
+      background: color-mix(in srgb, var(--mat-sys-primary, #d9a426) 16%, transparent);
+      font-weight: 600;
     }
 
     .dot {
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 999px;
+      flex-shrink: 0;
     }
   `,
   template: `
@@ -146,6 +278,7 @@ function toDatetimeLocalValue(ms: number): string {
           <input
             type="datetime-local"
             class="dt-input"
+            aria-label="Start date and time"
             [value]="datetimeLocalInput()"
             (change)="onDatetimeChange($event)"
           />
@@ -162,25 +295,57 @@ function toDatetimeLocalValue(ms: number): string {
           </select>
 
           @if (timestamp() > 0) {
-            <button type="button" class="action-btn" (click)="timestamp.set(0)">Clear date</button>
+            <button type="button" class="clear-btn" (click)="timestamp.set(0)">Clear</button>
           }
         </div>
 
-        <div class="label-preview">
-          <span
-            class="dot"
-            [style.background]="
-              selectedLabel() ? argbToCssHex(selectedLabel()!.color.colorArgb) : 'currentColor'
-            "
-          ></span>
-          <select class="label-select" aria-label="Record label" (change)="onLabelChange($event)">
-            <option value="" [selected]="selectedLabelId() === null">No label</option>
-            @for (item of labels(); track item.label.id ?? item.label.name) {
-              <option [value]="item.label.id" [selected]="item.label.id === selectedLabelId()">
-                {{ item.label.name }}
-              </option>
-            }
-          </select>
+        <div class="label-picker">
+          <button
+            type="button"
+            class="label-trigger"
+            [class.open]="labelMenuOpen()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="labelMenuOpen()"
+            (click)="labelMenuOpen.set(!labelMenuOpen())"
+          >
+            <span
+              class="dot"
+              [style.background]="
+                selectedLabel() ? argbToCssHex(selectedLabel()!.color.colorArgb) : 'currentColor'
+              "
+            ></span>
+            <span>{{ selectedLabel()?.label?.name ?? 'No label' }}</span>
+          </button>
+
+          @if (labelMenuOpen()) {
+            <div class="label-menu" role="listbox" aria-label="Record label">
+              <button
+                type="button"
+                role="option"
+                class="label-option"
+                [class.selected]="selectedLabelId() === null"
+                [attr.aria-selected]="selectedLabelId() === null"
+                (click)="selectLabel(null)"
+              >
+                <span class="dot" style="background: currentColor; opacity: 0.45;"></span>
+                <span>No label</span>
+              </button>
+
+              @for (item of labels(); track item.label.id ?? item.label.name) {
+                <button
+                  type="button"
+                  role="option"
+                  class="label-option"
+                  [class.selected]="item.label.id === selectedLabelId()"
+                  [attr.aria-selected]="item.label.id === selectedLabelId()"
+                  (click)="selectLabel(item.label.id ?? null)"
+                >
+                  <span class="dot" [style.background]="argbToCssHex(item.color.colorArgb)"></span>
+                  <span>{{ item.label.name }}</span>
+                </button>
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -201,8 +366,10 @@ export class RecordEditorCardComponent {
   protected readonly timestamp = signal<number>(0);
   protected readonly selectedLabelId = signal<number | null>(null);
   protected readonly dateTimeMode = signal<DateTimePickMode>('DATE_AND_TIME');
+  protected readonly labelMenuOpen = signal<boolean>(false);
 
   protected readonly argbToCssHex = argbToCssHex;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
     effect(() => {
@@ -221,6 +388,18 @@ export class RecordEditorCardComponent {
     effect(() => {
       this.dateTimeMode.set(this.initialDateTimeMode());
     });
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.labelMenuOpen() && !this.host.nativeElement.contains(event.target as Node)) {
+      this.labelMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.labelMenuOpen.set(false);
   }
 
   protected readonly selectedLabel = computed(() => {
@@ -283,10 +462,9 @@ export class RecordEditorCardComponent {
     this.dateTimeMode.set(selectEl.value as DateTimePickMode);
   }
 
-  protected onLabelChange(event: Event): void {
-    const selectEl = event.target as HTMLSelectElement;
-    const val = selectEl.value;
-    this.selectedLabelId.set(val === '' ? null : Number(val));
+  protected selectLabel(id: number | null): void {
+    this.selectedLabelId.set(id);
+    this.labelMenuOpen.set(false);
   }
 
   protected confirm(): void {
