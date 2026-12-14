@@ -27,7 +27,6 @@ import { argbToCssHex } from '../home/time-format.util';
 
     .label-card.active {
       border-color: var(--mat-sys-primary, #4f46e5);
-      background: color-mix(in srgb, var(--mat-sys-primary, #4f46e5) 7%, transparent);
     }
 
     .label-card.sub-label {

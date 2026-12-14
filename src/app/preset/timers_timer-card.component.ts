@@ -24,7 +24,6 @@ import { Component, input, output } from '@angular/core';
 
     .timer-chip.active {
       border-color: var(--mat-sys-primary, #4f46e5);
-      background: var(--mat-sys-primary-container, #e0e7ff);
       color: var(--mat-sys-on-primary-container, #1e1b4b);
     }
 
