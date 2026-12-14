@@ -1,12 +1,14 @@
 import { Component, input, output } from '@angular/core';
 import { LabelWithColor, TimerOption } from '../model';
 import { argbToCssHex } from './time-format.util';
+import { TimerCardComponent } from '../preset/timers_timer-card.component';
 
 export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
 
 @Component({
   selector: 'app-preset-picker-sheet',
   standalone: true,
+  imports: [TimerCardComponent],
   styles: `
     .backdrop {
       position: fixed;
@@ -31,7 +33,6 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
     }
 
     .sheet-title {
@@ -52,7 +53,16 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
     .chip-grid {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
+    }
+
+    .timer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      align-items: center;
     }
 
     .choice-chip {
@@ -99,16 +109,13 @@ export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
               }
             </div>
           } @else {
-            <div class="chip-grid">
+            <div class="timer-grid">
               @for (opt of timerOptions(); track opt.id ?? opt.value) {
-                <button
-                  type="button"
-                  class="choice-chip"
-                  [class.selected]="opt.id === activeTimerId()"
-                  (click)="timerPicked.emit(opt)"
-                >
-                  {{ opt.value }} min
-                </button>
+                <app-timer-card
+                  [text]="opt.value + ' min'"
+                  [isActive]="opt.id === activeTimerId()"
+                  (selectClick)="timerPicked.emit(opt)"
+                />
               }
             </div>
           }
