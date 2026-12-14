@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
-import { LabelColor } from '../model';
-import { argbToCssHex } from '../home/time-format.util';
+import { LabelColor } from '../../model';
+import { argbToCssHex } from '../../home/time-format.util';
 
 @Component({
   selector: 'app-color-label-selector',

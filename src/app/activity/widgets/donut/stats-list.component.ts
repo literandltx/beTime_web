@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { argbToCssHex } from '../home/time-format.util';
-import { StatEntry } from './activity.models';
-import { formatDetailedDuration } from './activity.utils';
+import { argbToCssHex } from '../../../home/time-format.util';
+import { StatEntry } from '../../activity.models';
+import { formatDetailedDuration } from '../../activity.utils';
 
 @Component({
   selector: 'app-stats-list',

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { argbToCssHex } from '../home/time-format.util';
-import { LabelWithColor } from '../model';
-import { ActivityDataIndex, TimeSpan } from './activity.models';
-import { formatDetailedDuration, getRangeTitle, timeSpanName, toEpochDay } from './activity.utils';
-import { ModalComponent } from './modal.component';
-import { WidgetContainerComponent } from './widget-container.component';
+import { argbToCssHex } from '../../home/time-format.util';
+import { LabelWithColor } from '../../model';
+import { ActivityDataIndex, TimeSpan } from '../activity.models';
+import { formatDetailedDuration, getRangeTitle, timeSpanName, toEpochDay } from '../activity.utils';
+import { ModalComponent } from '../modal.component';
+import { WidgetContainerComponent } from '../widget-container.component';
 
 type HistogramSpan = 'MONTH' | 'YEAR';
 

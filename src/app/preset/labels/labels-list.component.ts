@@ -1,9 +1,9 @@
 import { Component, computed, input, output } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { Label, LabelColor, LabelWithColor } from '../model';
-import { EditorLabelCardComponent } from './labels_editor-label-card.component';
-import { LabelCardComponent } from './labels_label-card.component';
-import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
+import { Label, LabelColor, LabelWithColor } from '../../model';
+import { EditorLabelCardComponent } from './editor-label-card.component';
+import { LabelCardComponent } from './label-card.component';
+import { LabelsListActions, LabelsListState } from './labels-ui-state';
 
 @Component({
   selector: 'app-labels-list',

@@ -74,7 +74,7 @@ import { Component, effect, input, output, signal } from '@angular/core';
     </div>
   `,
 })
-export class EditorTimerCardComponent {
+export class TimerEditorCardComponent {
   readonly initialValue = input<number>(25);
   readonly placeholder = input<string>('Minutes');
 

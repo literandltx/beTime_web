@@ -1,4 +1,4 @@
-import { TimerOption } from '../model';
+import { TimerOption } from '../../model';
 
 export interface TimersListState {
   timerOptions: TimerOption[];

@@ -11,9 +11,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LabelWithColor } from '../model';
-import { argbToCssHex } from '../home/time-format.util';
-import { ActivityDataIndex, TimeSpan } from './activity.models';
+import { LabelWithColor } from '../../../model';
+import { argbToCssHex } from '../../../home/time-format.util';
+import { ActivityDataIndex, TimeSpan } from '../../activity.models';
 import {
   buildDonutStats,
   buildNoRecordsText,
@@ -21,11 +21,11 @@ import {
   getRangeTitle,
   timeSpanName,
   toEpochDay,
-} from './activity.utils';
+} from '../../activity.utils';
 import { DonutChartComponent } from './donut-chart.component';
-import { ModalComponent } from './modal.component';
+import { ModalComponent } from '../../modal.component';
 import { StatsListComponent } from './stats-list.component';
-import { WidgetContainerComponent } from './widget-container.component';
+import { WidgetContainerComponent } from '../../widget-container.component';
 
 const QUICK_SPANS: TimeSpan[] = ['DAY', 'WEEK', 'MONTH', 'ALL_TIME'];
 

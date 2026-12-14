@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { LabelWithColor, TimerOption } from '../model';
 import { argbToCssHex } from './time-format.util';
-import { TimerCardComponent } from '../preset/timers_timer-card.component';
+import { TimerCardComponent } from '../preset/timers/timer-card.component';
 
 export type PresetSheetMode = 'NONE' | 'LABELS' | 'TIMERS';
 

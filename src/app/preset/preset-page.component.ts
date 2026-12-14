@@ -1,11 +1,10 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { Label, LabelColor, LabelWithColor, TimerOption } from '../model';
 import { PresetService } from './preset.service';
-import { TimersHeaderComponent } from './timers_timers-header.component';
-import { TimersContentComponent } from './timers_timers-content.component';
-import { LabelsHeaderComponent } from './labels_labels-header.component';
-import { LabelsContentComponent } from './labels_labels-content.component';
-import { HorizontalDividerComponent } from '../comonents/horizontal-divider.component';
+import { TimersHeaderComponent } from './timers/timers-header.component';
+import { TimersContentComponent } from './timers/timers-content.component';
+import { LabelsHeaderComponent } from './labels/labels-header.component';
+import { LabelsContentComponent } from './labels/labels-content.component';
 import { Router } from '@angular/router';
 
 @Component({
@@ -15,8 +14,7 @@ import { Router } from '@angular/router';
     TimersHeaderComponent,
     TimersContentComponent,
     LabelsHeaderComponent,
-    LabelsContentComponent,
-    HorizontalDividerComponent,
+    LabelsContentComponent
   ],
   styles: `
     :host {
@@ -86,10 +84,6 @@ import { Router } from '@angular/router';
           (startAddClick)="onStartAddTimer()"
           (editClick)="isEditingTimerOption.set(!isEditingTimerOption())"
         />
-<!--        <app-horizontal-divider-->
-<!--          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"-->
-<!--          thickness="0.0125rem"-->
-<!--        />-->
         <app-timers-content
           [timerOptions]="presetService.presetUiState().timerOptions"
           [activeTimerId]="presetService.presetUiState().activeTimerId"
@@ -108,10 +102,6 @@ import { Router } from '@angular/router';
           (openArchiveClick)="onOpenArchive()"
           (openColorPickerClick)="onOpenColorPicker()"
         />
-<!--        <app-horizontal-divider-->
-<!--          [padding]="{ top: -4, bottom: 8, horizontal: 0 }"-->
-<!--          thickness="0.0125rem"-->
-<!--        />-->
         <app-labels-content
           [labels]="displayedLabels()"
           [colors]="presetService.presetUiState().colorList"

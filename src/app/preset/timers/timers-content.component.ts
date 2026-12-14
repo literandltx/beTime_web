@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
-import { TimersListComponent } from './timers_timers-list.component';
-import { TimerOption } from '../model';
-import { TimersListActions, TimersListState } from './timers_timers-ui-state';
+import { TimersListComponent } from './timers-list.component';
+import { TimerOption } from '../../model';
+import { TimersListActions, TimersListState } from './timers-ui-state';
 
 @Component({
   selector: 'app-timers-content',

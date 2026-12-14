@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { argbToCssHex, formatSecondsClock } from '../home/time-format.util';
-import { StatEntry } from './activity.models';
+import { argbToCssHex, formatSecondsClock } from '../../../home/time-format.util';
+import { StatEntry } from '../../activity.models';
 
 const GAP_DEGREES = 2;
 

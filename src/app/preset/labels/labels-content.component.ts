@@ -1,8 +1,8 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Label, LabelColor, LabelWithColor } from '../model';
-import { LabelEditorSubmitPayload } from './labels_editor-label-card.component';
-import { LabelsListComponent } from './labels_labels-list.component';
-import { LabelsListActions, LabelsListState } from './labels_labels-ui-state';
+import { Label, LabelColor, LabelWithColor } from '../../model';
+import { LabelEditorSubmitPayload } from './editor-label-card.component';
+import { LabelsListComponent } from './labels-list.component';
+import { LabelsListActions, LabelsListState } from './labels-ui-state';
 
 @Component({
   selector: 'app-labels-content',

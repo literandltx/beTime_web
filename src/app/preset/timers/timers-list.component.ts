@@ -1,13 +1,13 @@
 import { Component, computed, input } from '@angular/core';
-import { EditorTimerCardComponent } from './timers_editor-timer-card.component';
-import { TimerCardComponent } from './timers_timer-card.component';
-import { TimersListActions, TimersListState } from './timers_timers-ui-state';
-import { TimerOption } from '../model';
+import { TimerEditorCardComponent } from './timer-editor-card.component';
+import { TimerCardComponent } from './timer-card.component';
+import { TimersListActions, TimersListState } from './timers-ui-state';
+import { TimerOption } from '../../model';
 
 @Component({
   selector: 'app-timers-list',
   standalone: true,
-  imports: [EditorTimerCardComponent, TimerCardComponent],
+  imports: [TimerEditorCardComponent, TimerCardComponent],
   styles: `
     .timers-list {
       display: flex;

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { argbToCssHex } from '../home/time-format.util';
-import { ActivityDataIndex } from './activity.models';
-import { epochDayToDate, getRangeTitle, mondayEpochDay, toEpochDay } from './activity.utils';
-import { WidgetContainerComponent } from './widget-container.component';
+import { argbToCssHex } from '../../home/time-format.util';
+import { ActivityDataIndex } from '../activity.models';
+import { epochDayToDate, getRangeTitle, mondayEpochDay, toEpochDay } from '../activity.utils';
+import { WidgetContainerComponent } from '../widget-container.component';
 
 // Port of CalendarWidgetConfig defaults.
 const START_HOUR = 0;

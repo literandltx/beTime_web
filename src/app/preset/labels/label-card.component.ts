@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostListener, computed, inject, input, output, signal } from '@angular/core';
-import { LabelWithColor } from '../model';
+import { LabelWithColor } from '../../model';
 import { CdkDragHandle } from '@angular/cdk/drag-drop';
-import { argbToCssHex } from '../home/time-format.util';
+import { argbToCssHex } from '../../home/time-format.util';
 
 @Component({
   selector: 'app-label-card',

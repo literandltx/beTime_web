@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivitySettingsService } from './activity-settings.service';
 import { ActivityService } from './activity.service';
 import { WidgetType } from './activity.models';
-import { CalendarWidgetComponent } from './calendar-widget.component';
-import { DonutWidgetComponent } from './donut-widget.component';
-import { HistogramWidgetComponent } from './histogram-widget.component';
+import { CalendarWidgetComponent } from './widgets/calendar-widget.component';
+import { DonutWidgetComponent } from './widgets/donut/donut-widget.component';
+import { HistogramWidgetComponent } from './widgets/histogram-widget.component';
 
 const IMPLEMENTED_WIDGETS: ReadonlySet<WidgetType> = new Set<WidgetType>([
   'DONUT',

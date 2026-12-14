@@ -1,7 +1,7 @@
 import { Component, effect, input, output, signal } from '@angular/core';
-import { LabelColor } from '../model';
-import { argbToCssHex } from '../home/time-format.util';
-import { ColorLabelSelectorComponent } from './labels_color-label-selector.component';
+import { LabelColor } from '../../model';
+import { argbToCssHex } from '../../home/time-format.util';
+import { ColorLabelSelectorComponent } from './color-label-selector.component';
 
 export interface LabelEditorSubmitPayload {
   name: string;

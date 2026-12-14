@@ -1,5 +1,5 @@
-import { Label, LabelColor, LabelWithColor } from '../model';
-import { LabelEditorSubmitPayload } from './labels_editor-label-card.component';
+import { Label, LabelColor, LabelWithColor } from '../../model';
+import { LabelEditorSubmitPayload } from './editor-label-card.component';
 
 export interface LabelsListState {
   list: LabelWithColor[];
