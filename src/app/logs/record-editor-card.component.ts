@@ -121,34 +121,7 @@ function toDatetimeLocalValue(ms: number): string {
       flex-wrap: wrap;
     }
 
-    .dt-input {
-      height: 2.1rem;
-      padding: 0 0.65rem;
-      border-radius: 0.65rem;
-      border: 1px solid
-        var(--mat-sys-outline-variant, color-mix(in srgb, currentColor 18%, transparent));
-      background: var(
-        --mat-sys-surface-container-low,
-        color-mix(in srgb, currentColor 4%, transparent)
-      );
-      color: inherit;
-      font-size: 0.8rem;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      outline: none;
-      transition:
-        border-color 140ms ease,
-        background 140ms ease;
-    }
-
-    .dt-input:hover {
-      background: color-mix(in srgb, currentColor 7%, transparent);
-    }
-
-    .dt-input:focus {
-      border-color: var(--mat-sys-primary, #d9a426);
-    }
-
+    .dt-input,
     .mode-select,
     .label-trigger {
       height: 2.1rem;
@@ -164,11 +137,24 @@ function toDatetimeLocalValue(ms: number): string {
       transition: background 140ms ease;
     }
 
+    .dt-input {
+      font-variant-numeric: tabular-nums;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .dt-input::-webkit-calendar-picker-indicator,
+    .dt-input::-webkit-clear-button {
+      display: none;
+      -webkit-appearance: none;
+    }
+
     .mode-select {
       appearance: none;
       -webkit-appearance: none;
     }
 
+    .dt-input:hover,
     .mode-select:hover,
     .label-trigger:hover {
       background: color-mix(in srgb, currentColor 7%, transparent);
